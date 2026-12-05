@@ -6,7 +6,7 @@ class UI:
 
     def print_menu(self):
         print("1. Show all species discovered before a specific date.")
-        print("2. smth")
+        print("2. Print the most recent species from each species type and the average lifespan of all species of that type.")
         print("0. Exit")
 
     def ui_search_species_discovered_before_date(self):
@@ -21,6 +21,10 @@ class UI:
         except NoSpeciesException:
             print("No species found.")
 
+    def ui_most_recent_species_by_type(self):
+        for types, name, media in self.__service.most_recent_species_by_type():
+            print(f"{types} | {name} | {media}")
+
     def run(self):
         while True:
             try:
@@ -30,7 +34,7 @@ class UI:
                     case 1:
                         self.ui_search_species_discovered_before_date()
                     case 2:
-                        pass
+                        self.ui_most_recent_species_by_type()
                     case 0:
                         print("Bye")
                         break
