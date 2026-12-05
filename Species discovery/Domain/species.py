@@ -18,7 +18,7 @@ class Species:
     def get_name(self):
         return self.__name
 
-    def get_date(self):
+    def get_datee(self):
         return self.__date
 
     def get_location(self):
