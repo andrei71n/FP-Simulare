@@ -16,7 +16,7 @@ class SpeciesService:
         all_species = self.__repo.get_all()
         result = []
         for spec in all_species:
-            if spec.get_datee() < s_date:
+            if spec.get_date() < s_date:
                 result.append(spec)
 
         if not result:
